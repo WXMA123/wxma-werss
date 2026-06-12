@@ -1,0 +1,13 @@
+FROM rachelos/we-mp-rss:latest
+
+# Override with custom branding for 无心准入
+COPY config.yaml /app/config.yaml
+COPY static/logo.svg /app/static/logo.svg
+COPY static/index.html /app/static/index.html
+COPY web_ui/public/logo.svg /app/web_ui/public/logo.svg
+COPY web_ui/index.html /app/web_ui/index.html
+COPY ReadMe.md /app/ReadMe.md
+COPY README.zh-CN.md /app/README.zh-CN.md
+
+# Preserve the original entrypoint
+CMD ["/app/start.sh"]
